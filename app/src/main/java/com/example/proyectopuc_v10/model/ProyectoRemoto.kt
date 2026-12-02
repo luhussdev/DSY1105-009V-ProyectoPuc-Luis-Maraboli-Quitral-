@@ -6,5 +6,6 @@ data class ProyectoRemoto(
     val areaTematica: String,
     val descripcion: String,
     val investigadorPrincipal: String,
-    val estado: String
+    val estado: String,
+    val institucionFinanciadora: String = "CIM UC"
 )

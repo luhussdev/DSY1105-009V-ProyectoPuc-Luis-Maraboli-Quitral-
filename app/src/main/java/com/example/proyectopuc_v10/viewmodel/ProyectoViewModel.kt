@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.proyectopuc_v10.data.ProyectoRepository
 import com.example.proyectopuc_v10.data.local.AppDatabase
+import com.example.proyectopuc_v10.data.local.ProyectoEntity
 import com.example.proyectopuc_v10.model.ProyectoCim
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -36,7 +37,8 @@ class ProyectoViewModel(application: Application) : AndroidViewModel(application
                         areaTematica = entity.areaTematica,
                         descripcion = entity.descripcion,
                         liderInvestigacion = entity.liderInvestigacion,
-                        anio = entity.anio
+                        anio = entity.anio,
+                        institucionFinanciadora = entity.institucionFinanciadora
                     )
                 }
             }
@@ -62,7 +64,8 @@ class ProyectoViewModel(application: Application) : AndroidViewModel(application
         areaTematica: String,
         descripcion: String,
         liderInvestigacion: String,
-        anio: Int
+        anio: Int = 2026,
+        institucionFinanciadora: String = "ANID / CIM UC"
     ) {
         viewModelScope.launch {
             repository.agregarProyecto(
@@ -70,7 +73,24 @@ class ProyectoViewModel(application: Application) : AndroidViewModel(application
                 areaTematica = areaTematica,
                 descripcion = descripcion,
                 liderInvestigacion = liderInvestigacion,
-                anio = anio
+                anio = anio,
+                institucionFinanciadora = institucionFinanciadora
+            )
+        }
+    }
+
+    fun eliminarProyecto(proyecto: ProyectoCim) {
+        viewModelScope.launch {
+            repository.eliminarProyecto(
+                ProyectoEntity(
+                    id = proyecto.id,
+                    titulo = proyecto.titulo,
+                    areaTematica = proyecto.areaTematica,
+                    descripcion = proyecto.descripcion,
+                    liderInvestigacion = proyecto.liderInvestigacion,
+                    anio = proyecto.anio,
+                    institucionFinanciadora = proyecto.institucionFinanciadora
+                )
             )
         }
     }

@@ -11,5 +11,6 @@ data class ProyectoEntity(
     val areaTematica: String,
     val descripcion: String,
     val liderInvestigacion: String,
-    val anio: Int
+    val anio: Int,
+    val institucionFinanciadora: String = "CIM UC"
 )
