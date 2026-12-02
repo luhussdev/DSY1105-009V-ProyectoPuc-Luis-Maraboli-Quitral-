@@ -14,7 +14,6 @@ class ProyectoRepository(
     private val cimucApi: CimucApiService = RetrofitInstance.cimucApi
 ) {
 
-    // Flujo reactivo con la lista de proyectos en la base de datos SQLite (Room)
     val todosLosProyectos: Flow<List<ProyectoEntity>> = proyectoDao.obtenerTodosLosProyectos()
 
     suspend fun sincronizarConMicroservicio() {
@@ -32,13 +31,13 @@ class ProyectoRepository(
                             areaTematica = remoto.areaTematica,
                             descripcion = "${remoto.descripcion} [Estado: ${remoto.estado}]",
                             liderInvestigacion = remoto.investigadorPrincipal,
-                            anio = 2026
+                            anio = 2026,
+                            institucionFinanciadora = remoto.institucionFinanciadora
                         )
                     )
                 }
             }
         } catch (e: Exception) {
-            // Si Render está despertando o no hay red, mantiene la caché local de Room sin crashear
             Log.e("ProyectoRepository", "Error sincronizando con Render: ${e.message}")
         }
     }
@@ -52,7 +51,8 @@ class ProyectoRepository(
         areaTematica: String,
         descripcion: String,
         liderInvestigacion: String,
-        anio: Int
+        anio: Int,
+        institucionFinanciadora: String = "ANID / CIM UC"
     ) {
         var idGuardado = 0
         try {
@@ -62,7 +62,8 @@ class ProyectoRepository(
                     areaTematica = areaTematica,
                     descripcion = descripcion,
                     investigadorPrincipal = liderInvestigacion,
-                    estado = "En ejecución"
+                    estado = "En ejecución",
+                    institucionFinanciadora = institucionFinanciadora
                 )
             )
             idGuardado = creadoEnRender.id?.toInt() ?: 0
@@ -74,9 +75,10 @@ class ProyectoRepository(
             id = idGuardado,
             titulo = titulo,
             areaTematica = areaTematica,
-            descripcion = descripcion,
+            descripcion = "$descripcion [Estado: En ejecución]",
             liderInvestigacion = liderInvestigacion,
-            anio = anio
+            anio = anio,
+            institucionFinanciadora = institucionFinanciadora
         )
         proyectoDao.insertarProyecto(nuevoProyecto)
     }
