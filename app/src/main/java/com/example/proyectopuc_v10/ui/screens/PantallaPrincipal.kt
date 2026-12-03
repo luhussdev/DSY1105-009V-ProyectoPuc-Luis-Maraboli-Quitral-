@@ -155,7 +155,7 @@ fun PantallaPrincipal(
                             }
                         }
                     ) {
-                        Text("Guardar en API")
+                        Text("Guardar")
                     }
                 },
                 dismissButton = {
